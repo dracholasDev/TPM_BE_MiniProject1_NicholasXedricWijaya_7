@@ -1,0 +1,111 @@
+:root {
+  --bg: #edf2ee;
+  --surface: #ffffff;
+  --ink: #16302b;
+  --muted: #5b6f69;
+  --line: #d3ded8;
+  --primary: #1b6b57;
+  --primary-dark: #134e40;
+  --water: #2f7fd1;
+  --water-bg: #dcebfa;
+  --warn: #9a4a05;
+  --warn-bg: #fde9cf;
+  --ok: #1b6b57;
+  --ok-bg: #d9efe6;
+  --danger: #b3261e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* Header */
+.site-header {
+  max-width: 1050px; margin: 0 auto; padding: 32px 20px 12px;
+  display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end;
+}
+.site-header h1 { font-size: 2.4rem; color: var(--primary-dark); }
+.site-header p { margin: 4px 0 0; color: var(--muted); }
+.stats { display: flex; gap: 24px; margin: 0; }
+.stats dt { font-size: 0.85rem; color: var(--muted); }
+.stats dd { margin: 0; font-size: 1.8rem; font-weight: 700; }
+
+/* Layout */
+.layout {
+  max-width: 1050px; margin: 0 auto; padding: 12px 20px 48px;
+  display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start;
+}
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px; position: sticky; top: 16px;
+}
+@media (max-width: 800px) { .panel { position: static; } }
+.panel h2 { font-size: 1.2rem; margin-bottom: 16px; }
+
+/* Form */
+.field { margin-bottom: 14px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%; padding: 9px 10px; font: inherit; color: inherit;
+  background: #fff; border: 1px solid #aebdb6; border-radius: 8px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--water); outline-offset: 1px;
+}
+[aria-invalid="true"] { border-color: var(--danger); }
+.field-error { color: var(--danger); font-size: 0.85rem; margin: 4px 0 0; min-height: 0; }
+.form-actions { display: flex; gap: 8px; margin-top: 8px; }
+.toggle { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; font-weight: 400; color: var(--muted); }
+.toggle input { width: auto; margin-top: 4px; }
+
+/* Buttons */
+.btn {
+  font: inherit; font-weight: 600; padding: 8px 14px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.btn:hover { background: #f3f7f5; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn--primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn--primary:hover { background: var(--primary-dark); }
+.btn--water { color: var(--water); border-color: var(--water); }
+.btn--danger { color: var(--danger); }
+
+/* Pesan */
+.message { max-width: 1010px; margin: 8px auto 0; padding: 10px 14px; border-radius: 8px; font-weight: 600; }
+.message[hidden] { display: none; }
+.message--info { background: var(--water-bg); color: #174a80; }
+.message--success { background: var(--ok-bg); color: var(--ok); }
+.message--error { background: #fbdcd9; color: var(--danger); }
+
+/* Daftar */
+.list-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.filters { display: flex; gap: 8px; }
+.filters input { width: 170px; }
+.filters select { width: auto; }
+.plant-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.plant-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.plant-card__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.plant-card h3 { font-size: 1.1rem; }
+.plant-card p { margin: 6px 0 0; }
+.plant-card__meta { color: var(--muted); }
+.plant-card__notes { font-style: italic; }
+.plant-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.status { font-size: 0.85rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.status--ok { background: var(--ok-bg); color: var(--ok); }
+.status--today, .status--late { background: var(--warn-bg); color: var(--warn); }
+
+/* Meter air: makin kosong = makin dekat waktu siram */
+.meter { height: 8px; border-radius: 999px; background: var(--water-bg); margin-top: 10px; overflow: hidden; }
+.meter__fill { height: 100%; background: var(--water); border-radius: 999px; }
+
+.empty { background: var(--surface); border: 1px dashed #aebdb6; border-radius: 12px; padding: 24px; text-align: center; color: var(--muted); }
