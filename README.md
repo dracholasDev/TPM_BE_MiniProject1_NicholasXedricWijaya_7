@@ -44,7 +44,3 @@ Aplikasi memakai ES Modules, jadi **tidak bisa dibuka dengan klik dua kali** `in
 | push, map, filter, find, findIndex, forEach | `state.js`, `helpers.js`, `render.js` |
 | ES Modules dan pemisahan peran | `import` / `export`; data di `state.js`, tampilan di `render.js` |
 | async/await, Promise, timer, try...catch | `asyncSim.js` dan `runTask` / `handleSubmit` di `app.js` |
-
-## Identitas
-- Nama: NAMA
-- Kelas: KELAS
